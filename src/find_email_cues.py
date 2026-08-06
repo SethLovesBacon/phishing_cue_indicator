@@ -1,6 +1,6 @@
 import pandas as pd
 import csv, sys
-from cue_functions import display_name_mismatch
+from cue_functions import display_name_mismatch, generic_greeting, credential_or_payment_request
 
 
 def main():
@@ -13,6 +13,8 @@ def main():
 
     results['label'] = df['label']
     results['display_name_mismatch'] = df['sender'].apply(display_name_mismatch)
+    results['generic_greeting'] = df['body'].apply(generic_greeting)
+    results['credential_or_payment_request'] = df['body'].apply(credential_or_payment_request)
 
 
     results.to_csv('results.csv', index=False)
