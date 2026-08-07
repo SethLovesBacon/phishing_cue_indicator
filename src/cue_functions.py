@@ -1,4 +1,5 @@
 import math
+import tldextract
 
 
 def generic_greeting(body):
@@ -71,6 +72,97 @@ def display_name_mismatch(sender):
     return 1
 
 
+def _extract_domain_parts(sender):
+    components = sender.split('<')
+    email_address = components[-1].strip(" \"<>")
+    if '@' not in email_address:
+        return None
+    host = email_address.rsplit('@', 1)[1].strip().lower()
+    return tldextract.extract(host)
+
+
+def subdomain_depth_gt_1(sender):
+    extracted = _extract_domain_parts(sender)
+    if extracted is None or not extracted.subdomain:
+        return 0
+    return 1 if len(extracted.subdomain.split('.')) > 1 else 0
+
+
+def subdomain_depth_gt_2(sender):
+    extracted = _extract_domain_parts(sender)
+    if extracted is None or not extracted.subdomain:
+        return 0
+    return 1 if len(extracted.subdomain.split('.')) > 2 else 0
+
+
+def subdomain_depth_gt_3(sender):
+    extracted = _extract_domain_parts(sender)
+    if extracted is None or not extracted.subdomain:
+        return 0
+    return 1 if len(extracted.subdomain.split('.')) > 3 else 0
+
+
+def abused_tld(sender):
+    abused_tlds = [
+        "info",
+        "xyz",
+        "top",
+        "club",
+        "company",
+        "international",
+        "live",
+        "online",
+        "site",
+        "click",
+        "work",
+        "icu",
+        "cyou",
+        "monster",
+        "cfd",
+        "sbs",
+        "tk",
+        "ml",
+        "ga",
+        "cf",
+        "gq",
+    ]
+    extracted = _extract_domain_parts(sender)
+    if extracted is None:
+        return 0
+    return 1 if extracted.suffix in abused_tlds else 0
+
+
+def brand_outside_domain(sender):
+    watched_brands = [
+        "paypal",
+        "amazon",
+        "apple",
+        "microsoft",
+        "chase",
+        "usaa",
+        "google",
+        "facebook",
+        "netflix",
+        "instagram",
+        "linkedin",
+        "dropbox",
+        "docusign",
+        "wellsfargo",
+        "bankofamerica",
+        "citibank",
+        "ebay",
+        "fedex",
+        "dhl",
+        "irs",
+        "coinbase",
+    ]
+    extracted = _extract_domain_parts(sender)
+    if extracted is None:
+        return 0
+    for brand in watched_brands:
+        if brand in extracted.subdomain and extracted.domain != brand:
+            return 1
+    return 0
 
 
 # Note: skipped href mismatches since only 2 of the ~40,000 have a href
