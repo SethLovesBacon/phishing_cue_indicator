@@ -1,6 +1,15 @@
 import pandas as pd
 import csv, sys
-from cue_functions import display_name_mismatch, generic_greeting, credential_or_payment_request
+from cue_functions import (
+    display_name_mismatch,
+    generic_greeting,
+    credential_or_payment_request,
+    subdomain_depth_gt_1,
+    subdomain_depth_gt_2,
+    subdomain_depth_gt_3,
+    abused_tld,
+    brand_outside_domain,
+)
 
 
 def main():
@@ -15,6 +24,11 @@ def main():
     results['display_name_mismatch'] = df['sender'].apply(display_name_mismatch)
     results['generic_greeting'] = df['body'].apply(generic_greeting)
     results['credential_or_payment_request'] = df['body'].apply(credential_or_payment_request)
+    results['subdomain_depth_gt_1'] = df['sender'].apply(subdomain_depth_gt_1)
+    results['subdomain_depth_gt_2'] = df['sender'].apply(subdomain_depth_gt_2)
+    results['subdomain_depth_gt_3'] = df['sender'].apply(subdomain_depth_gt_3)
+    results['abused_tld'] = df['sender'].apply(abused_tld)
+    results['brand_outside_domain'] = df['sender'].apply(brand_outside_domain)
 
 
     results.to_csv('results.csv', index=False)
