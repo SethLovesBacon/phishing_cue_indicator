@@ -29,6 +29,7 @@ def main():
     results['subdomain_depth_gt_3'] = df['sender'].apply(subdomain_depth_gt_3)
     results['abused_tld'] = df['sender'].apply(abused_tld)
     results['brand_outside_domain'] = df['sender'].apply(brand_outside_domain)
+    results['url_present'] = df['urls']
 
 
     results.to_csv('results.csv', index=False)
