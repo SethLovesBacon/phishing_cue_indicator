@@ -13,6 +13,10 @@ def generic_greeting(body):
         "dear sir",
         "dear madam",
         "valued customer",
+        "hello user", 
+        "hello customer",
+        "hello account holder",
+        "hello member"
     ]
     greeting_window = 150
 
