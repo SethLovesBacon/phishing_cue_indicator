@@ -16,6 +16,42 @@ def url_count_gt_10(body):
     return 1 if count_urls(body) > 10 else 0
 
 
+def uses_url_shortener(body):
+    shorteners = [
+        "bit.ly",
+        "tinyurl.com",
+        "goo.gl",
+        "t.co",
+        "ow.ly",
+        "is.gd",
+        "buff.ly",
+        "adf.ly",
+        "bit.do",
+        "cutt.ly",
+        "rebrand.ly",
+        "tiny.cc",
+        "shorte.st",
+        "rb.gy",
+        "t.ly",
+        "clck.ru",
+        "cli.gs",
+        "ift.tt",
+        "tr.im",
+        "snipurl.com",
+        "j.mp",
+        "v.gd",
+        "x.co",
+        "wp.me",
+        "su.pr",
+        "u.to",
+        "qr.net",
+    ]
+    
+    alternation = "|".join(re.escape(s) for s in shorteners)
+    shortener_pattern = re.compile(r'(?<![\w.])(?:' + alternation + r')/', re.IGNORECASE)
+    return 1 if shortener_pattern.search(body) else 0
+
+
 def generic_greeting(body):
     generic_greetings = [
         "dear customer",
