@@ -1,5 +1,19 @@
 import math
+import re
 import tldextract
+
+
+def count_urls(body):
+    url_pattern = re.compile(r'https?://', re.IGNORECASE)
+    return len(url_pattern.findall(body))
+
+
+def single_url(body):
+    return 1 if count_urls(body) == 1 else 0
+
+
+def url_count_gt_10(body):
+    return 1 if count_urls(body) > 10 else 0
 
 
 def generic_greeting(body):

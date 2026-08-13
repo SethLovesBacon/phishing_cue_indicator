@@ -9,6 +9,8 @@ from cue_functions import (
     subdomain_depth_gt_3,
     abused_tld,
     brand_outside_domain,
+    single_url,
+    url_count_gt_10,
 )
 
 
@@ -30,6 +32,8 @@ def main():
     results['abused_tld'] = df['sender'].apply(abused_tld)
     results['brand_outside_domain'] = df['sender'].apply(brand_outside_domain)
     results['url_present'] = df['urls']
+    results['single_url'] = df['body'].apply(single_url)
+    results['url_count_gt_10'] = df['body'].apply(url_count_gt_10)
 
 
     results.to_csv('results.csv', index=False)
