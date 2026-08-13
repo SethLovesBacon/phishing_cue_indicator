@@ -89,6 +89,58 @@ def urgency_or_threat_language(body):
     return 0
 
 
+def gain_framing(body):
+    gain_phrases = [
+        "guaranteed",
+        "jackpot",
+        "free gift",
+        "risk free",
+        "beneficiary",
+        "you've won",
+        "you are a winner",
+        "claim your prize",
+        "claim your reward",
+        "claim your winnings",
+        "you've been selected",
+        "free prize",
+        "you have been awarded",
+        "claim now",
+        "pre-approved",
+    ]
+
+    text = body.lower()
+    for phrase in gain_phrases:
+        if phrase in text:
+            return 1
+    return 0
+
+
+def loss_framing(body):
+    loss_phrases = [
+        "your account will be",
+        "will be lost",
+        "suspension of your",
+        "termination of your",
+        "closure of your account",
+        "lose your account",
+        "lose access",
+        "otherwise your",
+        "avoid losing",
+        "unauthorized transaction",
+        "you have been charged",
+        "unauthorized charge",
+        "permanently lose",
+        "your access will",
+        "risk losing",
+    ]
+
+    text = body.lower()
+    for phrase in loss_phrases:
+        if phrase in text:
+            return 1
+    return 0
+
+
 def generic_greeting(body):
     generic_greetings = [
         "dear customer",

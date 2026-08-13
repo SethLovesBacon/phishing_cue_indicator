@@ -13,6 +13,8 @@ from cue_functions import (
     url_count_gt_10,
     uses_url_shortener,
     urgency_or_threat_language,
+    gain_framing,
+    loss_framing,
 )
 
 
@@ -38,6 +40,8 @@ def main():
     results['url_count_gt_10'] = df['body'].apply(url_count_gt_10)
     results['uses_url_shortener'] = df['body'].apply(uses_url_shortener)
     results['urgency_or_threat_language'] = df['body'].apply(urgency_or_threat_language)
+    results['gain_framing'] = df['body'].apply(gain_framing)
+    results['loss_framing'] = df['body'].apply(loss_framing)
 
 
     results.to_csv('results.csv', index=False)
