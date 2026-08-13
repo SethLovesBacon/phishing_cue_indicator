@@ -52,6 +52,43 @@ def uses_url_shortener(body):
     return 1 if shortener_pattern.search(body) else 0
 
 
+def urgency_or_threat_language(body):
+    threat_phrases = [
+        "will be suspended",
+        "has been suspended",
+        "will be terminated",
+        "will be deleted",
+        "will be deactivated",
+        "will be blocked",
+        "will be closed",
+        "will be disabled",
+        "avoid suspension",
+        "avoid termination",
+        "permanently deleted",
+        "will expire",
+        "expire soon",
+        "within 24 hours",
+        "within 48 hours",
+        "action required",
+        "response required",
+        "immediate action",
+        "final warning",
+        "verify immediately",
+        "security alert",
+        "suspicious activity",
+        "unusual activity",
+        "unusual sign",
+        "account has been compromised",
+        "failure to",
+    ]
+
+    text = body.lower()
+    for phrase in threat_phrases:
+        if phrase in text:
+            return 1
+    return 0
+
+
 def generic_greeting(body):
     generic_greetings = [
         "dear customer",

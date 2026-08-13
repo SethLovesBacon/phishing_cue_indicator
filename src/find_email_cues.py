@@ -12,6 +12,7 @@ from cue_functions import (
     single_url,
     url_count_gt_10,
     uses_url_shortener,
+    urgency_or_threat_language,
 )
 
 
@@ -36,6 +37,7 @@ def main():
     results['single_url'] = df['body'].apply(single_url)
     results['url_count_gt_10'] = df['body'].apply(url_count_gt_10)
     results['uses_url_shortener'] = df['body'].apply(uses_url_shortener)
+    results['urgency_or_threat_language'] = df['body'].apply(urgency_or_threat_language)
 
 
     results.to_csv('results.csv', index=False)
