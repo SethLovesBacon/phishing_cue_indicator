@@ -141,6 +141,50 @@ def loss_framing(body):
     return 0
 
 
+def fear_exploitation(body):
+    fear_phrases = [
+        "legal action",
+        "law enforcement",
+        "will be arrested",
+        "criminal charges",
+        "criminal investigation",
+        "under investigation",
+        "search warrant",
+        "court order",
+        "lawsuit",
+        "sue you",
+        "police",
+        "fbi",
+        "irs will",
+        "tax fraud",
+        "device has been infected",
+        "computer has been infected",
+        "malware detected",
+        "virus detected",
+        "we are watching you",
+        "we have been watching",
+        "recorded you",
+        "recorded a video",
+        "webcam",
+        "we have access to your",
+        "your files have been encrypted",
+        "your data will be leaked",
+        "your data will be sold",
+        "we know your",
+        "hacked your",
+        "we have hacked",
+        "compromising",
+        "embarrass you",
+        "your contacts will",
+    ]
+
+    text = body.lower()
+    for phrase in fear_phrases:
+        if phrase in text:
+            return 1
+    return 0
+
+
 def generic_greeting(body):
     generic_greetings = [
         "dear customer",

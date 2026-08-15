@@ -15,6 +15,7 @@ from cue_functions import (
     urgency_or_threat_language,
     gain_framing,
     loss_framing,
+    fear_exploitation,
 )
 
 
@@ -42,6 +43,7 @@ def main():
     results['urgency_or_threat_language'] = df['body'].apply(urgency_or_threat_language)
     results['gain_framing'] = df['body'].apply(gain_framing)
     results['loss_framing'] = df['body'].apply(loss_framing)
+    results['fear_exploitation'] = df['body'].apply(fear_exploitation)
 
 
     results.to_csv('results.csv', index=False)
