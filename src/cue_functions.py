@@ -176,35 +176,14 @@ def fear_exploitation(body):
         "compromising",
         "embarrass you",
         "your contacts will",
-    ]
-
-    text = body.lower()
-    for phrase in fear_phrases:
-        if phrase in text:
-            return 1
-    return 0
-
-
-def fear_exploitation(body):
-    fear_phrases = [
-        "legal action",
-        "criminal charges",
-        "law enforcement",
         "will be prosecuted",
-        "under investigation",
         "arrest warrant",
-        "you will be arrested",
-        "court order",
         "subpoena",
         "identity theft",
-        "virus detected",
-        "your computer has been infected",
-        "malware detected",
         "you have been hacked",
         "device is infected",
         "infected with a virus",
         "tax evasion",
-        "criminal investigation",
         "federal law",
         "failure to comply",
         "fraud alert",
@@ -215,32 +194,47 @@ def fear_exploitation(body):
         "urgent help",
         "covid-19",
         "coronavirus",
-        "your webcam",
         "i have installed a",
         "microsoft security",
         "tech support",
         "internal revenue service",
         "stranded",
         "in the hospital",
-        "fraud alert",
-        "account has been flagged",
-        "send bitcoin",
-        "your password is",
-        "your pc is infected",
-        "urgent help",
-        "covid-19",
-        "coronavirus",
-        "your webcam",
-        "i have installed a",
-        "microsoft security",
-        "tech support",
-        "internal revenue service",
-        "stranded",
-        "in the hospital"
     ]
 
     text = body.lower()
     for phrase in fear_phrases:
+        if phrase in text:
+            return 1
+    return 0
+
+
+def curiosity_exploitation(body):
+    curiosity_phrases = [
+        "pending message",
+        "watch the video",
+        "you have to see",
+        "click to view",
+        "shocking video",
+        "you have received a new",
+        "new voice message",
+        "you have a new message from",
+        "you won't believe",
+        "guess who",
+        "find out who",
+        "find out what happened",
+        "see who",
+        "curious to know",
+        "wants to share",
+        "sent you a file",
+        "photo of you",
+        "someone posted",
+        "check this out",
+        "look inside",
+    ]
+
+    text = body.lower()
+    for phrase in curiosity_phrases:
         if phrase in text:
             return 1
     return 0

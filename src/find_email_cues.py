@@ -16,6 +16,7 @@ from cue_functions import (
     gain_framing,
     loss_framing,
     fear_exploitation,
+    curiosity_exploitation,
 )
 
 
@@ -44,6 +45,7 @@ def main():
     results['gain_framing'] = df['body'].apply(gain_framing)
     results['loss_framing'] = df['body'].apply(loss_framing)
     results['fear_exploitation'] = df['body'].apply(fear_exploitation)
+    results['curiosity_exploitation'] = df['body'].apply(curiosity_exploitation)
 
 
     results.to_csv('results.csv', index=False)
