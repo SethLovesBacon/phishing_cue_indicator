@@ -374,8 +374,8 @@ def abused_tld(sender):
     return 1 if extracted.suffix in abused_tlds else 0
 
 
-def brand_outside_domain(sender):
-    watched_brands = [
+def watched_brands():
+    return [
         "paypal",
         "amazon",
         "apple",
@@ -398,11 +398,30 @@ def brand_outside_domain(sender):
         "irs",
         "coinbase",
     ]
+
+
+def brand_outside_domain(sender):
+    brands = watched_brands()
     extracted = _extract_domain_parts(sender)
     if extracted is None:
         return 0
-    for brand in watched_brands:
+    for brand in brands:
         if brand in extracted.subdomain and extracted.domain != brand:
+            return 1
+    return 0
+
+
+def trust_exploitation(sender):
+    brands = watched_brands()
+    components = sender.split('<')
+    if len(components) == 1:
+        return 0
+    display_name = components[0].strip(' "').lower()
+    extracted = _extract_domain_parts(sender)
+    if extracted is None:
+        return 0
+    for brand in brands:
+        if re.search(r'\b' + re.escape(brand) + r'\b', display_name) and extracted.domain != brand:
             return 1
     return 0
 
