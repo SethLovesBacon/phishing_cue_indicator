@@ -1,0 +1,17 @@
+Bootstrap 95% intervals for the linear cue coefficients (100 resamples by body template, 8 failed to converge and were skipped)
+========================================
+
+display_name_mismatch            +0.41  [+0.31, +0.49]  excludes 0
+generic_greeting                 +5.33  [+3.89, +6.58]  excludes 0
+credential_or_payment_request    +0.95  [+0.42, +1.37]  excludes 0
+abused_tld                       +4.79  [+1.99, +9.45]  excludes 0
+brand_outside_domain             +6.68  [+3.81, +7.46]  excludes 0
+uses_url_shortener               -1.94  [-9.36, -0.03]  excludes 0
+urgency_or_threat_language       +2.58  [+1.88, +3.20]  excludes 0
+gain_framing                     +1.99  [+1.62, +2.26]  excludes 0
+loss_framing                     +2.84  [+1.63, +4.71]  excludes 0
+fear_exploitation                +0.91  [-0.45, +1.30]  includes 0
+curiosity_exploitation           +0.37  [-0.37, +1.10]  includes 0
+trust_exploitation               +4.13  [+2.27, +6.50]  excludes 0
+
+brand_outside_domain has 0 legit hits (quasi-separation), so its interval mostly reflects the smoothing penalty, not the data.

@@ -4,11 +4,13 @@ from cue_functions import (
     display_name_mismatch,
     generic_greeting,
     credential_or_payment_request,
+    subdomain_depth,
     subdomain_depth_gt_1,
     subdomain_depth_gt_2,
     subdomain_depth_gt_3,
     abused_tld,
     brand_outside_domain,
+    count_urls,
     single_url,
     url_count_gt_10,
     uses_url_shortener,
@@ -33,12 +35,14 @@ def main():
     results['display_name_mismatch'] = df['sender'].apply(display_name_mismatch)
     results['generic_greeting'] = df['body'].apply(generic_greeting)
     results['credential_or_payment_request'] = df['body'].apply(credential_or_payment_request)
+    results['subdomain_depth'] = df['sender'].apply(subdomain_depth)
     results['subdomain_depth_gt_1'] = df['sender'].apply(subdomain_depth_gt_1)
     results['subdomain_depth_gt_2'] = df['sender'].apply(subdomain_depth_gt_2)
     results['subdomain_depth_gt_3'] = df['sender'].apply(subdomain_depth_gt_3)
     results['abused_tld'] = df['sender'].apply(abused_tld)
     results['brand_outside_domain'] = df['sender'].apply(brand_outside_domain)
     results['url_present'] = df['urls']
+    results['url_count'] = df['body'].apply(count_urls)
     results['single_url'] = df['body'].apply(single_url)
     results['url_count_gt_10'] = df['body'].apply(url_count_gt_10)
     results['uses_url_shortener'] = df['body'].apply(uses_url_shortener)

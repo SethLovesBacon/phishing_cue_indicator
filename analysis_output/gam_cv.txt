@@ -1,0 +1,34 @@
+GAM 5-fold cross-validation, grouped by body template
+========================================
+
+33221 groups across 40719 rows; every row in a group sits in the same fold, so near-copies can't appear in both train and test.
+Majority-class baseline accuracy: 0.575
+
+ fold  n_test  train_auc  test_auc  train_acc  test_acc
+    1    7442      0.852     0.827      0.782     0.753
+    2    8200      0.845     0.865      0.784     0.792
+    3    9652      0.838     0.877      0.768     0.805
+    4    7568      0.852     0.830      0.788     0.774
+    5    7857      0.854     0.822      0.788     0.774
+
+Mean test AUC:      0.844 (sd 0.025)
+Mean test accuracy: 0.780 (sd 0.020)
+Mean train-test AUC gap: +0.004
+
+
+GAM 5-fold cross-validation, grouped by subject
+========================================
+
+16596 groups across 40719 rows; every row in a group sits in the same fold, so near-copies can't appear in both train and test.
+Majority-class baseline accuracy: 0.575
+
+ fold  n_test  train_auc  test_auc  train_acc  test_acc
+    1    6619      0.850     0.835      0.783     0.747
+    2    6992      0.854     0.814      0.787     0.729
+    3   11731      0.839     0.530      0.764     0.597
+    4    7049      0.849     0.837      0.790     0.762
+    5    8328      0.850     0.838      0.777     0.761
+
+Mean test AUC:      0.771 (sd 0.135)
+Mean test accuracy: 0.719 (sd 0.070)
+Mean train-test AUC gap: +0.078

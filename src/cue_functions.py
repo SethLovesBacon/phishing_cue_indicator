@@ -323,25 +323,27 @@ def _extract_domain_parts(sender):
     return tldextract.extract(host)
 
 
-def subdomain_depth_gt_1(sender):
+def subdomain_depth(sender):
+    """Raw count of dot-separated labels in the sender domain's subdomain
+    part. Not itself a binary cue -- used for fine-grained analysis
+    (see subdomain_depth_gt_* below for the binary threshold cues actually
+    fed to the classifier)."""
     extracted = _extract_domain_parts(sender)
     if extracted is None or not extracted.subdomain:
         return 0
-    return 1 if len(extracted.subdomain.split('.')) > 1 else 0
+    return len(extracted.subdomain.split('.'))
+
+
+def subdomain_depth_gt_1(sender):
+    return 1 if subdomain_depth(sender) > 1 else 0
 
 
 def subdomain_depth_gt_2(sender):
-    extracted = _extract_domain_parts(sender)
-    if extracted is None or not extracted.subdomain:
-        return 0
-    return 1 if len(extracted.subdomain.split('.')) > 2 else 0
+    return 1 if subdomain_depth(sender) > 2 else 0
 
 
 def subdomain_depth_gt_3(sender):
-    extracted = _extract_domain_parts(sender)
-    if extracted is None or not extracted.subdomain:
-        return 0
-    return 1 if len(extracted.subdomain.split('.')) > 3 else 0
+    return 1 if subdomain_depth(sender) > 3 else 0
 
 
 def abused_tld(sender):
@@ -406,7 +408,7 @@ def brand_outside_domain(sender):
     if extracted is None:
         return 0
     for brand in brands:
-        if brand in extracted.subdomain and extracted.domain != brand:
+        if re.search(r'\b' + re.escape(brand) + r'\b', extracted.subdomain) and extracted.domain != brand:
             return 1
     return 0
 

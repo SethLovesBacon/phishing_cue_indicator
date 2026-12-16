@@ -1,0 +1,26 @@
+GAM takeaways -- plain-language summary
+========================================
+
+This model combines the two bendy-curve features (url_count, subdomain_depth -- see gam_url_count.png / gam_subdomain_depth.png) with every yes/no cue, all fitted together. That lets us see each cue's contribution *after* accounting for all the others, instead of looking at each cue in isolation like analyse.py does.
+
+CAVEAT (important): pygam has a known, documented bug where these p-values run lower than they should -- see the warning printed when the model fits. Treat 'significant' below as a rough ranking of which cues are pulling real weight in the combined model, not as proof.
+
+Cues that look like they're pulling real, positive weight (9):
+  - generic_greeting: coefficient +5.33, p=0.00e+00
+  - abused_tld: coefficient +4.79, p=7.88e-15
+  - trust_exploitation: coefficient +4.13, p=0.00e+00
+  - loss_framing: coefficient +2.84, p=3.67e-08
+  - urgency_or_threat_language: coefficient +2.58, p=0.00e+00
+  - gain_framing: coefficient +1.99, p=0.00e+00
+  - credential_or_payment_request: coefficient +0.95, p=2.44e-09
+  - fear_exploitation: coefficient +0.91, p=1.32e-11
+  - display_name_mismatch: coefficient +0.41, p=0.00e+00
+
+Cues that look weak/redundant once everything else is in the model (2):
+  - brand_outside_domain: coefficient +6.68, p=5.30e-01
+  - curiosity_exploitation: coefficient +0.37, p=5.56e-02
+    (not statistically distinguishable from having no effect here -- doesn't mean the cue is useless, just that it's not adding much on top of what the other cues already cover)
+
+Cues pointing the 'wrong' way once combined with everything else (1):
+  - uses_url_shortener: coefficient -1.94, p=6.53e-04
+    (negative coefficient = associated with LOWER phishing odds in the joint model. For uses_url_shortener this isn't a flip caused by the other features -- it already skews legit on its own (66 legit / 7 phishing hits): in the 2008 CEAS mail tinyurl links come mostly from a Channel 4 news newsletter and mailing lists, while the phishing hits are bit.ly links in the 2015-2022 Nazario data. An era/corpus effect, not evidence that shorteners signal legit mail in general)
